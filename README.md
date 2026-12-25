@@ -278,6 +278,22 @@ No private keys are committed. Keys live in `.env`; see `.env.example`.
 
 WizardConnect support uses `@wizardconnect/core` and `@wizardconnect/dapp` (LGPL-3.0) as unmodified npm dependencies.
 
+## How it was built
+
+**1. Research first.** The project started with a study of how ParyonUSD loans work and a test that a rescue could be combined with a loan transaction at all. The findings are in [`docs/PHASE0.md`](docs/PHASE0.md).
+
+**2. The covenant.** [`contracts/Backstop.cash`](contracts/Backstop.cash) was written and tested against Paryon's real compiled contracts, so the tests cover the same rules a live loan follows.
+
+**3. The keeper.** The program that sends rescues stores nothing. It works everything out from the chain, so anyone can run one.
+
+**4. A demo oracle and scripts.** The demo needed a price that could fall on request, so it uses its own oracle and a full set of chipnet scripts.
+
+**5. The web app.** It is a static site with wallet support and a preview that runs a test chain inside the page.
+
+**6. The chipnet run.** The full story ran end to end: deploy, setup, price crash, rescue and withdrawal. Some public servers were stuck or behind, so the tools now warn when that happens. The demo was also resized to need only one faucet request.
+
+**7. Proving each check matters.** Every `require` in the covenant was switched off in turn to see whether a test failed. 54 of 55 were caught, and [`docs/MUTATION.md`](docs/MUTATION.md) explains the last one.
+
 ## Prior work and AI assistance
 
 - **When it was built.** Development started on 10 November 2026, before BCH BLAZE's hacking period (14–22 November). Every commit is dated in the git history.
